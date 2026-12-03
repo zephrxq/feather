@@ -5,7 +5,7 @@ let C={...Co}
 c.width=innerWidth*d
 c.height=innerHeight*d
 x.scale(d,d)
-let rr=(mn,mx)=>Math.random()*(mx-mn)+mn,cl=(v,mn,mx)=>Math.min(Math.max(v,mn),mx),cc=(axy,a,bxy,b)=>(axy[0]-bxy[0])**2+(axy[1]-bxy[1])**2<=(a+b)**2,pt=(pn,p,fp)=>{for(let i=0;i<pn;i++)pb.push({...p,...Object.fromEntries(Object.keys(fp).map(k=>[k,fp[k](i)]))})},po=(v)=>{
+let rr=(mn,mx)=>Math.random()*(mx-mn)+mn,cc=(axy,a,bxy,b)=>(axy[0]-bxy[0])**2+(axy[1]-bxy[1])**2<=(a+b)**2,pt=(pn,p,fp)=>{for(let i=0;i<pn;i++)pb.push({...p,...Object.fromEntries(Object.keys(fp).map(k=>[k,fp[k](i)]))})},po=(v)=>{
 let sc=ac.createBufferSource(),g=ac.createGain()
 sc.buffer=bf
 g.gain.value=0.8;sc.playbackRate.value=v
