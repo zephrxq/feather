@@ -1,6 +1,6 @@
-<div id="m"><h1>Click to shoot, press WASD to move, press 123 for upgrades.</h1><button onclick="document.querySelector('#m').style.display='none'">Play</button></div><h2 id="s">Stage 1</h2><div id="r"><div><h2>1. Upgrade attack speed</h2><p>-0.1s cooldown</p></div><div><h2>2. Upgrade bullet count</h2><p>+1 bullet</p></div><div><h2>3. Upgrade damage</h2><p>+1 damage</p></div></div><canvas id="c"></canvas><style>*{box-sizing:border-box;text-align:center;font-family:system-ui,sans-serif}body{margin:0;overflow:hidden}h1,h2,p{color:white}#s{z-index:1;width: 100%;position:absolute;top:0}canvas{position:fixed;inset:0;width:100vw;height:100vh;background:rgb(24,24,30)}#m{height:100vh;width:100vw;display:flex;flex-direction:column;justify-content:center;align-items:center;z-index:5;position:absolute;background-color:black}#r{position:fixed;inset:0;display:flex;justify-content:center;align-items:center;gap:20px;z-index:1}#r>div{width:16.666vw;height:50vh;background:rgb(5,12,70);border-radius:12px;padding:8px}</style><script>let c=document.querySelector("#c"),x=c.getContext("2d"),d=devicePixelRatio*1.5,k={"w":0,"a":0,"s":0,"d":0},posl=3,pos=Array.from({length:posl},()=>[0,0]),cpos=[],v=[0,0],lt=performance.now(),en=[],pb=[],pbs={b:3,cd:1,s:20,d:0.5},ps=50,b={s:{}},h=100,ac=new AudioContext(),bf=ac.createBuffer(1,ac.sampleRate*0.1,ac.sampleRate),bd=bf.getChannelData(0),st=0,ph=0,up=document.querySelector("#r"),se=document.querySelector("#s"),ca=[]
+<div id="m"><h1>Click to shoot, press WASD to move, press 123 for upgrades.</h1><button onclick="document.querySelector('#m').style.display='none'">Play</button></div><h2 id="s">Stage 1</h2><div id="r"><div><h2>1. Upgrade attack speed</h2><p>-0.1s cooldown</p></div><div><h2>2. Upgrade bullet count</h2><p>+1 bullet</p></div><div><h2>3. Upgrade damage</h2><p>+1 damage</p></div></div><canvas id="c"></canvas><style>*{box-sizing:border-box;text-align:center;font-family:system-ui,sans-serif}body{margin:0;overflow:hidden}h1,h2,p{color:white;margin:0}h2{margin-bottom:16px}#s{z-index:1;width: 100%;position:absolute;top:0}canvas{position:fixed;inset:0;width:100vw;height:100vh;background:rgb(24,24,30)}#m{height:100vh;width:100vw;display:flex;flex-direction:column;justify-content:center;align-items:center;z-index:5;position:absolute;background-color:black}#r{position:fixed;inset:0;display:flex;justify-content:center;align-items:center;gap:20px;z-index:1}#r>div{width:16.666vw;height:50vh;background:rgb(5,12,70);border-radius:12px;padding:32px}</style><script>let c=document.querySelector("#c"),x=c.getContext("2d"),d=devicePixelRatio*1.5,k={"w":0,"a":0,"s":0,"d":0},posl=3,pos=Array.from({length:posl},()=>[0,0]),cpos=pos[posl-1],v=[0,0],lt=performance.now(),en=[],pb=[],pbs={b:3,cd:1,s:20,d:0.5},ps=50,b={s:{}},h=100,ac=new AudioContext(),bf=ac.createBuffer(1,ac.sampleRate*0.1,ac.sampleRate),bd=bf.getChannelData(0),st=0,ph=0,up=document.querySelector("#r"),se=document.querySelector("#s"),ca=[]
 for(let i=0;i<bd.length;i++){const t=i/ac.sampleRate;bd[i]=(Math.random()*2-1)*Math.exp(-t*60)}
-const Co={ac:3000,dc:3000,mv:1000,es:35,lw:3,eh:500,emv:600}
+const Co={ac:3000,dc:3000,mv:1000,es:35,lw:3,eh:500,emv:600,r:255-203*h/100,g:152*h/100,b:219*h/100}
 let C={...Co}
 c.width=innerWidth*d
 c.height=innerHeight*d
@@ -18,7 +18,7 @@ lt=t
 if(mag){mvt[0]/=mag;mvt[1]/=mag;v[0]+=mvt[0]*C.ac*dt;v[1]+=mvt[1]*C.ac*dt;let sp=Math.hypot(...v);if(sp>C.mv){v[0]=v[0]/sp*C.mv;v[1]=v[1]/sp*C.mv}}
 let sp=Math.hypot(...v)
 if(sp){let spn=Math.max(sp-C.dc*dt,0);if(!mvt[0])v[0]=v[0]/sp*spn;if(!mvt[1])v[1]=v[1]/sp*spn}
-pos.push([pos[posl-1][0]+v[0]*dt,pos[posl-1][1]+v[1]*dt])
+pos.push([cpos[0]+v[0]*dt,cpos[1]+v[1]*dt])
 pos.shift()
 cpos=pos[posl-1]
 ca=[innerWidth/2-cpos[0],innerHeight/2-cpos[1]]
@@ -26,45 +26,45 @@ x.clearRect(0,0,innerWidth,innerHeight)
 x.lineWidth=C.lw
 if(en.length==0)ph=0
 if(h<=0){location.reload();return}
-if(ph==0){up.style.display="flex";if(k["1"]){pbs.cd-=0.1;ph=1}if(k["2"]){pbs.b+=1;ph=1}if(k["3"]){pbs.d+=0.5;ph=1}if(ph==1){st+=1;se.textContent=`Stage ${st}`;up.style.display="none";en=Array.from({length:st},()=>[...[rr(0,innerWidth),rr(0,innerHeight),0,2]])}}
-en.forEach(e=>{if(cc(pos[posl-1],ps,e,C.es)){h-=50*dt}let dx=pos[posl-1][0]-e[0],dy=pos[posl-1][1]-e[1]
+if(!ph){up.style.display="flex";if(k["1"]){pbs.cd-=0.1;ph=1}if(k["2"]){pbs.b+=1;ph=1}if(k["3"]){pbs.d+=0.5;ph=1}if(ph){st+=1;se.textContent=`Stage ${st}`;up.style.display="none";en=Array.from({length:st},()=>[...[rr(0,innerWidth),rr(0,innerHeight),0,2]])}}
+en.forEach(e=>{if(cc(pos[posl-1],ps,e,C.es)){h-=50*dt}let dx=cpos[0]-e[0],dy=cpos[1]-e[1]
 let dis=Math.hypot(dx,dy)
 e[2]=Math.min(C.emv,e[2]+C.ac*dt)
 if(dis){e[0]+=(dx/dis*e[2])*dt;e[1]+=(dy/dis*e[2])*dt}
 x.beginPath()
 x.arc(ca[0]+e[0],ca[1]+e[1],C.es-(C.lw/2),0,Math.PI*2)
-x.strokeStyle="black"
-x.fillStyle="red"
-x.fill()
-x.stroke()})
-let w=0
-x.shadowColor="#4c86ad"
+x.shadowColor="red"
 x.shadowBlur=50
+x.fillStyle="red"
+x.fill()})
+C={...C,r:255-203*h/100,g:152*h/100,b:219*h/100}
+let w=0
+x.shadowColor=`rgb(${C.r},${C.g},${C.b}`
 for(let i=0;i<pb.length;i++){
 let p=pb[i],kp=1
 p.lf-=dt
 if(p.lf>0){p.x+=Math.cos(p.d)*p.sp*dt
 p.y+=Math.sin(p.d)*p.sp*dt
-en.forEach((e,i)=>{if(cc(e.slice(0,2),Co.es,[p.x,p.y],p.sz)){x.strokeStyle="rgba(52,152,219,1)";po(rr(0.5,1.5));for(let i=0;i<6;i++){let an=(i/6)*Math.PI*2+rr(0,1)
+en.forEach((e,i)=>{if(cc(e.slice(0,2),Co.es,[p.x,p.y],p.sz)){x.strokeStyle=x.shadowColor;po(rr(0.5,1.5));for(let i=0;i<6;i++){let an=(i/6)*Math.PI*2+rr(0,1)
 let sx=p.x+Math.cos(an)*p.sz,sy=p.y+Math.sin(an)*p.sz,ex=p.x+Math.cos(an)*(p.sz+rr(25,30)),ey=p.y+Math.sin(an)*(p.sz+30)
 x.beginPath()
 x.moveTo(ca[0]+sx,ca[1]+sy)
 x.lineTo(ca[0]+ex,ca[1]+ey)
 x.stroke()}kp=0;e[3]-=pbs.d;if(e[3]<1)en.splice(i,1);return}})}else kp=0
 if(kp)pb[w++]=p;else continue
-x.fillStyle=`rgba(52,152,219)`
+x.fillStyle=x.shadowColor
 x.beginPath()
 x.arc(ca[0]+p.x,ca[1]+p.y,p.sz,0,Math.PI*2)
 x.fill()}
 pb.length=w
 pos.forEach((p,i)=>{x.beginPath()
 x.arc(ca[0]+p[0],ca[1]+p[1],ps-(C.lw/2),0,Math.PI*2)
-x.strokeStyle=`rgba(0,0,0,${i+1==posl?1:1/(posl-i)})`
-x.fillStyle=`rgba(52,152,219,${i+1==posl?1:1/2/(posl-i)})`
+x.fillStyle=`rgba(${C.r},${C.g},${C.b},${i+1==posl?1:1/2/(posl-i)})`
+x.shadowColor=x.fillStyle
 x.fill()})
 x.restore()
 Object.entries(b).forEach(([bk])=>{bk=b[bk];bk.cd=(bk.cd??0)-dt;bk.t=(bk.t??0)-dt})
-if(k.cl){let mp=Math.atan2(k.cl.y-innerHeight/2,k.cl.x-innerWidth/2);b.s.cd=pbs.cd;pt(pbs.b,{x:pos[posl-1][0],y:pos[posl-1][1],sz:pbs.s,sp:1000},{lf:()=>rr(0.5,1),d:()=>rr(mp-0.03*pbs.b,mp+0.03*pbs.b)});k.cl=0}
+if(k.cl){let mp=Math.atan2(k.cl.y-innerHeight/2,k.cl.x-innerWidth/2);b.s.cd=pbs.cd;pt(pbs.b,{x:cpos[0],y:cpos[1],sz:pbs.s,sp:1000},{lf:()=>rr(0.5,1),d:()=>rr(mp-0.03*pbs.b,mp+0.03*pbs.b)});k.cl=0}
 requestAnimationFrame(r)}
 requestAnimationFrame(ts=>{lt=ts;requestAnimationFrame(r)})
 document.addEventListener("keydown",e=>{k[e.key.toLowerCase()]=1})
