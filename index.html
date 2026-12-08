@@ -69,4 +69,6 @@ requestAnimationFrame(r)}
 requestAnimationFrame(ts=>{lt=ts;requestAnimationFrame(r)})
 document.addEventListener("keydown",e=>{k[e.key.toLowerCase()]=1})
 document.addEventListener("keyup",e=>k[e.key.toLowerCase()]=0)
-document.addEventListener("mousedown",e=>{if(b.s.cd<=0)k.cl=e})</script>
+document.addEventListener("mousedown",e=>{if(b.s.cd<=0)k.cl=e})
+document.addEventListener("visibilitychange",_=>{if(document.hidden)for(let i in k)k[i]=0})
+window.addEventListener("blur",_=>{for(let i in k)k[i]=0})</script>
