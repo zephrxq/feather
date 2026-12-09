@@ -2,10 +2,7 @@
 for(let i=0;i<bd.length;i++){const t=i/ac.sampleRate;bd[i]=(Math.random()*2-1)*Math.exp(-t*60)}
 const Co={ac:3000,dc:3000,mv:1000,es:35,lw:3,eh:500,emv:600,r:255-203*h/100,g:152*h/100,b:219*h/100}
 let C={...Co}
-c.width=innerWidth*d
-c.height=innerHeight*d
-x.scale(d,d)
-let rr=(mn,mx)=>Math.random()*(mx-mn)+mn,cc=(axy,a,bxy,b)=>(axy[0]-bxy[0])**2+(axy[1]-bxy[1])**2<=(a+b)**2,pt=(pn,p,fp)=>{for(let i=0;i<pn;i++)pb.push({...p,...Object.fromEntries(Object.keys(fp).map(k=>[k,fp[k](i)]))})},po=(v)=>{
+let ini=_=>{c.width=innerWidth*d;c.height=innerHeight*d;x.scale(d,d)},rr=(mn,mx)=>Math.random()*(mx-mn)+mn,cc=(axy,a,bxy,b)=>(axy[0]-bxy[0])**2+(axy[1]-bxy[1])**2<=(a+b)**2,pt=(pn,p,fp)=>{for(let i=0;i<pn;i++)pb.push({...p,...Object.fromEntries(Object.keys(fp).map(k=>[k,fp[k](i)]))})},po=(v)=>{
 let sc=ac.createBufferSource(),g=ac.createGain()
 sc.buffer=bf
 g.gain.value=0.8;sc.playbackRate.value=v
@@ -66,9 +63,11 @@ x.restore()
 Object.entries(b).forEach(([bk])=>{bk=b[bk];bk.cd=(bk.cd??0)-dt;bk.t=(bk.t??0)-dt})
 if(k.cl){let mp=Math.atan2(k.cl.y-innerHeight/2,k.cl.x-innerWidth/2);b.s.cd=pbs.cd;pt(pbs.b,{x:cpos[0],y:cpos[1],sz:pbs.s,sp:1000},{lf:()=>rr(0.5,1),d:()=>rr(mp-0.03*pbs.b,mp+0.03*pbs.b)});k.cl=0}
 requestAnimationFrame(r)}
+ini()
 requestAnimationFrame(ts=>{lt=ts;requestAnimationFrame(r)})
 document.addEventListener("keydown",e=>{k[e.key.toLowerCase()]=1})
 document.addEventListener("keyup",e=>k[e.key.toLowerCase()]=0)
 document.addEventListener("mousedown",e=>{if(b.s.cd<=0)k.cl=e})
 document.addEventListener("visibilitychange",_=>{if(document.hidden)for(let i in k)k[i]=0})
+window.addEventListener("resize",ini)
 window.addEventListener("blur",_=>{for(let i in k)k[i]=0})</script>
